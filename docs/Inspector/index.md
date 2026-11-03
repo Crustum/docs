@@ -94,6 +94,14 @@ $project->php()->uses('cakephp/cakephp');
 $project->js()->uses('vue');
 ```
 
+### Minimum PHP Version
+
+The PHP ecosystem reports the minimum major and minor version required by the root `composer.json` `require.php` constraint. When the requirement is missing or has no usable lower bound, Inspector falls back to the running PHP version:
+
+```php
+$project->minimumPhpVersion(); // "8.3"
+```
+
 <a name="version-constraints"></a>
 ### Version Constraints
 
@@ -153,8 +161,40 @@ $project->php()->packages()->dev();
 $project->php()->packages()->direct();
 ```
 
+<a name="filtering-by-type"></a>
+### Filtering by Composer Type
+
+Composer packages carry a `type` (e.g. `library`, `cakephp-plugin`). Inspector preserves it from `composer.lock` and falls back to the installed package's `composer.json` when the lock entry has none. Use `type()` on a single package, or filter whole collections without affecting the serialized shape:
+
+```php
+$project->php()->package('cakephp/queue')?->type(); // 'cakephp-plugin'
+
+$project->php()->byType('cakephp-plugin')->all();
+$project->php()->cakePlugins()->all(); // shortcut for the above
+$project->php()->usesType('cakephp-plugin'); // true when any plugin is installed
+$project->php()->packages()->byTypes(['cakephp-plugin', 'library']);
+```
+
+<a name="resolving-plugin-classes"></a>
+### Resolving Plugin Classes
+
+For `cakephp-plugin` packages Inspector also resolves the plugin class and Cake name, so consumers can inspect a plugin without loading it. Files are required on demand, and the Cake name comes from the plugin `$name` default (namespace path fallback) — the plugin is never instantiated:
+
+```php
+foreach ($project->php()->cakePluginDetails() as $plugin) {
+    $plugin->package();     // 'cakephp/queue'
+    $plugin->pluginClass(); // 'Cake\Queue\QueuePlugin'
+    $plugin->name();        // 'Cake/Queue'
+    $plugin->path();        // install path
+}
+
+$project->php()->cakePluginDetails(['/path/to/local/checkout']);
+```
+
+The argument scans explicit directories (e.g. local path checkouts absent from `composer.lock`). Packages without a resolvable plugin class are skipped, and each class appears at most once.
+
 > [!NOTE]
-> The development classification of *transitive* packages is available only for Composer and npm lockfiles. Yarn, pnpm, and Bun lockfiles report transitive packages as production dependencies. Direct dependencies are classified using authoritative lockfile metadata when available and manifest data otherwise.
+> The development classification of *transitive* packages is available only for Composer and npm lockfiles. Yarn, pnpm, Bun, and Nub lockfiles report transitive packages as production dependencies. Direct dependencies are classified using authoritative lockfile metadata when available and manifest data otherwise.
 
 <a name="detecting-stacks-and-frontends"></a>
 ## Detecting Stacks and Frontends
@@ -227,7 +267,9 @@ $project->js()->usesPackageManager(JsPackageManager::Pnpm);
 $project->js()->usesPackageManager('pnpm');
 ```
 
-Projects should commit only one supported JavaScript lockfile. If multiple lockfiles are present, Inspector selects the first match in this order: npm, pnpm, Yarn, then Bun.
+Nub projects are detected through `nub.lock` and reported as `JsPackageManager::Nub` (or `'nub'`). Its pnpm v9 format is scanned for direct and transitive dependencies using the same parser as pnpm.
+
+Projects should commit only one supported JavaScript lockfile. If multiple lockfiles are present, Inspector selects the first match in this order: npm, pnpm, Yarn, Bun, then Nub.
 
 <a name="detecting-approaches"></a>
 ## Detecting Approaches

@@ -276,20 +276,20 @@ bin/cake dev stop --timeout=10
 <a name="the-logs-commands"></a>
 ## The Logs Commands
 
-Three commands cover application logs. `logs tail` streams entries inline (PHP-only, works everywhere), `logs tui` browses them in a full terminal UI, and `logs serve` is the collector the TUI spawns under the hood:
+Three commands cover application logs. `dev log-tail` streams entries inline (PHP-only, works everywhere), `dev log-tui` browses them in a full terminal UI, and `dev log-serve` is the collector the TUI spawns under the hood:
 
 ```bash
-bin/cake logs tail --level=warning --scope=payments
-bin/cake logs tui
+bin/cake dev log-tail --level=warning --scope=payments
+bin/cake dev log-tui
 ```
 
 <a name="logs-tail"></a>
 ### Logs Tail
 
-The `logs tail` command streams log entries to the terminal as they are written:
+The `dev log-tail` command streams log entries to the terminal as they are written:
 
 ```bash
-bin/cake logs tail
+bin/cake dev log-tail
 ```
 
 | Option | Description |
@@ -303,21 +303,21 @@ bin/cake logs tail
 | `-v` | Show more details: dates, untruncated messages, exception traces |
 
 ```bash
-bin/cake logs tail --level=error --lines=50
-bin/cake logs tail --scope=payments,orders --message=timeout -v
+bin/cake dev log-tail --level=error --lines=50
+bin/cake dev log-tail --scope=payments,orders --message=timeout -v
 ```
 
 > [!NOTE]
-> `logs tail` is pure PHP with no extra runtime requirements, so it works on every platform including Windows. Press `Ctrl+C` to exit.
+> `dev log-tail` is pure PHP with no extra runtime requirements, so it works on every platform including Windows. Press `Ctrl+C` to exit.
 
 <a name="logs-tui"></a>
 ### Logs TUI
 
-The `logs tui` command opens the logs in an interactive terminal UI: a tab sidebar on the left, the log pane on the right, and a status footer:
+The `dev log-tui` command opens the logs in an interactive terminal UI: a tab sidebar on the left, the log pane on the right, and a status footer:
 
 ```bash
-bin/cake logs tui
-bin/cake logs tui --tail=500 --sources=cake_live,cake_file
+bin/cake dev log-tui
+bin/cake dev log-tui --tail=500 --sources=cake_live,cake_file
 ```
 
 | Option | Description |
@@ -327,7 +327,7 @@ bin/cake logs tui --tail=500 --sources=cake_live,cake_file
 | `--dry-run` | Print the TUI command without executing it |
 
 > [!NOTE]
-> The TUI needs Bun >= 1.3 or Node >= 26.4. Without a new-enough runtime it fails fast with a message pointing at `bin/cake logs tail`, which is PHP-only and always works.
+> The TUI needs Bun >= 1.3 or Node >= 26.4. Without a new-enough runtime it fails fast with a message pointing at `bin/cake dev log-tail`, which is PHP-only and always works.
 
 Inside the TUI you may:
 
@@ -359,10 +359,10 @@ Custom tabs replace the derived defaults entirely (`All` always stays first). En
 <a name="logs-serve"></a>
 ### Logs Serve
 
-The `logs serve` command streams logs as NDJSON for the TUI host. You rarely run it directly — `logs tui` spawns and supervises it — but it is handy for debugging the stream itself:
+The `dev log-serve` command streams logs as NDJSON for the TUI host. You rarely run it directly — `dev log-tui` spawns and supervises it — but it is handy for debugging the stream itself:
 
 ```bash
-bin/cake logs serve --timeout=5 | head
+bin/cake dev log-serve --timeout=5 | head
 ```
 
 | Option | Description |
