@@ -36,8 +36,13 @@
           :href="getPluginPath(plugin.path)"
           class="plugin-card"
         >
-          <h2 class="plugin-title">{{ plugin.title }}</h2>
+          <div class="plugin-card-head">
+            <h2 class="plugin-title">{{ shortTitle(plugin.title) }}</h2>
+            <span v-if="plugin.category" class="plugin-pill">{{ plugin.category }}</span>
+            <span v-if="plugin.featured" class="plugin-star" title="Featured">★</span>
+          </div>
           <p class="plugin-description">{{ plugin.description }}</p>
+          <span class="plugin-more">Open docs →</span>
         </a>
       </div>
 
@@ -174,6 +179,8 @@ const getPluginPath = (path) => {
   const base = site.value.base
   return `${base}${path}`.replace(/\/+/g, '/')
 }
+
+const shortTitle = (title) => String(title || '').replace(/\s+Plugin$/, '')
 </script>
 
 <style scoped>
@@ -322,6 +329,49 @@ const getPluginPath = (path) => {
   opacity: 1;
 }
 
+.plugin-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.plugin-pill {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+}
+
+.plugin-star {
+  flex-shrink: 0;
+  margin-left: 0.25rem;
+  font-size: 0.85rem;
+  color: #d97706;
+}
+
+.plugin-card-head > .plugin-star:first-child {
+  margin-left: auto;
+}
+
+.plugin-more {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.plugin-card:hover .plugin-more {
+  opacity: 1;
+}
+
 .dark .plugin-card:hover {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
@@ -330,6 +380,11 @@ const getPluginPath = (path) => {
   margin: 0;
   padding-top: 0;
   border-top: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: var(--vp-font-family-base);
   font-size: 1.05rem;
   font-weight: 600;

@@ -5,7 +5,11 @@
     "slug": "Ai",
     "path": "/Ai/",
     "name": "Ai",
-    "githubUrl": "https://github.com/Crustum/cakephp-ai"
+    "githubUrl": "https://github.com/Crustum/cakephp-ai",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": true
   },
   {
     "title": "AiDialog Plugin",
@@ -13,7 +17,11 @@
     "slug": "AiDialog",
     "path": "/AiDialog/",
     "name": "AiDialog",
-    "githubUrl": "https://github.com/Crustum/cakephp-ai-dialog"
+    "githubUrl": "https://github.com/Crustum/cakephp-ai-dialog",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": true
   },
   {
     "title": "AiInteraction Plugin",
@@ -21,7 +29,11 @@
     "slug": "AiInteraction",
     "path": "/AiInteraction/",
     "name": "AiInteraction",
-    "githubUrl": "https://github.com/Crustum/ai-interaction"
+    "githubUrl": "https://github.com/Crustum/ai-interaction",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "AiNexus Plugin",
@@ -29,7 +41,11 @@
     "slug": "AiNexus",
     "path": "/AiNexus/",
     "name": "AiNexus",
-    "githubUrl": "https://github.com/Crustum/ai-nexus"
+    "githubUrl": "https://github.com/Crustum/ai-nexus",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "AiObservability Plugin",
@@ -37,7 +53,11 @@
     "slug": "AiObservability",
     "path": "/AiObservability/",
     "name": "AiObservability",
-    "githubUrl": "https://github.com/Crustum/ai-observability"
+    "githubUrl": "https://github.com/Crustum/ai-observability",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "AiTui Plugin",
@@ -45,7 +65,11 @@
     "slug": "AiTui",
     "path": "/AiTui/",
     "name": "AiTui",
-    "githubUrl": "https://github.com/Crustum/ai-tui"
+    "githubUrl": "https://github.com/Crustum/ai-tui",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Audit Plugin",
@@ -53,7 +77,11 @@
     "slug": "Audit",
     "path": "/Audit/",
     "name": "Audit",
-    "githubUrl": "https://github.com/Crustum/Audit"
+    "githubUrl": "https://github.com/Crustum/Audit",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "BatchQueue Plugin",
@@ -61,7 +89,11 @@
     "slug": "BatchQueue",
     "path": "/BatchQueue/",
     "name": "BatchQueue",
-    "githubUrl": "https://github.com/crustum/batch-queue"
+    "githubUrl": "https://github.com/crustum/batch-queue",
+    "category": "Jobs",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "BlazeCast Plugin",
@@ -69,7 +101,11 @@
     "slug": "BlazeCast",
     "path": "/BlazeCast/",
     "name": "BlazeCast",
-    "githubUrl": "https://github.com/crustum/blazecast"
+    "githubUrl": "https://github.com/crustum/blazecast",
+    "category": "Realtime",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Broadcasting Plugin",
@@ -77,7 +113,11 @@
     "slug": "Broadcasting",
     "path": "/Broadcasting/",
     "name": "Broadcasting",
-    "githubUrl": "https://github.com/Crustum/Broadcasting"
+    "githubUrl": "https://github.com/Crustum/Broadcasting",
+    "category": "Realtime",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "BroadcastingNotification Plugin",
@@ -85,7 +125,11 @@
     "slug": "BroadcastingNotification",
     "path": "/BroadcastingNotification/",
     "name": "BroadcastingNotification",
-    "githubUrl": "https://github.com/Crustum/BroadcastingNotification"
+    "githubUrl": "https://github.com/Crustum/BroadcastingNotification",
+    "category": "Realtime",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "DebugBar Plugin",
@@ -93,7 +137,11 @@
     "slug": "DebugBar",
     "path": "/DebugBar/",
     "name": "DebugBar",
-    "githubUrl": "https://github.com/Crustum/debug-bar"
+    "githubUrl": "https://github.com/Crustum/debug-bar",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "DevConsole Plugin",
@@ -101,7 +149,11 @@
     "slug": "DevConsole",
     "path": "/DevConsole/",
     "name": "DevConsole",
-    "githubUrl": "https://github.com/Crustum/cakephp-dev-console"
+    "githubUrl": "https://github.com/Crustum/cakephp-dev-console",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Essentia Plugin",
@@ -109,7 +161,11 @@
     "slug": "Essentia",
     "path": "/Essentia/",
     "name": "Essentia",
-    "githubUrl": "https://github.com/crustum/essentia"
+    "githubUrl": "https://github.com/crustum/essentia",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Explorator Plugin",
@@ -117,7 +173,11 @@
     "slug": "Explorator",
     "path": "/Explorator/",
     "name": "Explorator",
-    "githubUrl": "https://github.com/Crustum/explorator"
+    "githubUrl": "https://github.com/Crustum/explorator",
+    "category": "Data",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Ignis Plugin",
@@ -125,7 +185,11 @@
     "slug": "Ignis",
     "path": "/Ignis/",
     "name": "Ignis",
-    "githubUrl": "https://github.com/Crustum/ignis"
+    "githubUrl": "https://github.com/Crustum/ignis",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "InertiaCakephp Plugin",
@@ -133,7 +197,11 @@
     "slug": "InertiaCakephp",
     "path": "/InertiaCakephp/",
     "name": "InertiaCakephp",
-    "githubUrl": "https://github.com/Crustum/inertia-cakephp"
+    "githubUrl": "https://github.com/Crustum/inertia-cakephp",
+    "category": "Integration",
+    "isNew": false,
+    "priority": 0,
+    "featured": true
   },
   {
     "title": "InertiaUI Plugin",
@@ -141,7 +209,11 @@
     "slug": "InertiaUI",
     "path": "/InertiaUI/",
     "name": "InertiaUI",
-    "githubUrl": "https://github.com/Crustum/inertia-ui"
+    "githubUrl": "https://github.com/Crustum/inertia-ui",
+    "category": "Frontend",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Inspector Plugin",
@@ -149,7 +221,11 @@
     "slug": "Inspector",
     "path": "/Inspector/",
     "name": "Inspector",
-    "githubUrl": "https://github.com/Crustum/inspector"
+    "githubUrl": "https://github.com/Crustum/inspector",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Investigator Plugin",
@@ -157,7 +233,11 @@
     "slug": "Investigator",
     "path": "/Investigator/",
     "name": "Investigator",
-    "githubUrl": "https://github.com/Crustum/investigator"
+    "githubUrl": "https://github.com/Crustum/investigator",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "JsonField Plugin",
@@ -165,7 +245,11 @@
     "slug": "JsonField",
     "path": "/JsonField/",
     "name": "JsonField",
-    "githubUrl": "https://github.com/Crustum/cakephp-json-field"
+    "githubUrl": "https://github.com/Crustum/cakephp-json-field",
+    "category": "Data",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "JsonSchema Plugin",
@@ -173,7 +257,11 @@
     "slug": "JsonSchema",
     "path": "/JsonSchema/",
     "name": "JsonSchema",
-    "githubUrl": "https://github.com/Crustum/json-schema"
+    "githubUrl": "https://github.com/Crustum/json-schema",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "MCP Plugin",
@@ -181,7 +269,11 @@
     "slug": "Mcp",
     "path": "/Mcp/",
     "name": "Mcp",
-    "githubUrl": "https://github.com/Crustum/mcp"
+    "githubUrl": "https://github.com/Crustum/mcp",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "MercureBroadcasting Plugin",
@@ -189,7 +281,11 @@
     "slug": "MercureBroadcasting",
     "path": "/MercureBroadcasting/",
     "name": "MercureBroadcasting",
-    "githubUrl": "https://github.com/crustum/mercure-broadcasting"
+    "githubUrl": "https://github.com/crustum/mercure-broadcasting",
+    "category": "Realtime",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Meta Plugin",
@@ -197,7 +293,11 @@
     "slug": "Meta",
     "path": "/Meta/",
     "name": "Meta",
-    "githubUrl": "https://github.com/Crustum/Meta"
+    "githubUrl": "https://github.com/Crustum/Meta",
+    "category": "Frontend",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Notification Plugin",
@@ -205,7 +305,11 @@
     "slug": "Notification",
     "path": "/Notification/",
     "name": "Notification",
-    "githubUrl": "https://github.com/Crustum/Notification"
+    "githubUrl": "https://github.com/Crustum/Notification",
+    "category": "Messaging",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "NotificationUI Plugin",
@@ -213,7 +317,11 @@
     "slug": "NotificationUI",
     "path": "/NotificationUI/",
     "name": "NotificationUI",
-    "githubUrl": "https://github.com/Crustum/NotificationUI"
+    "githubUrl": "https://github.com/Crustum/NotificationUI",
+    "category": "Frontend",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "OpenRouter Plugin",
@@ -221,7 +329,11 @@
     "slug": "OpenRouter",
     "path": "/OpenRouter/",
     "name": "OpenRouter",
-    "githubUrl": "https://github.com/crustum/openrouter"
+    "githubUrl": "https://github.com/crustum/openrouter",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Panifex Plugin",
@@ -229,7 +341,11 @@
     "slug": "Panifex",
     "path": "/Panifex/",
     "name": "Panifex",
-    "githubUrl": "https://github.com/Crustum/panifex"
+    "githubUrl": "https://github.com/Crustum/panifex",
+    "category": "AI",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "PluginManifest Plugin",
@@ -237,7 +353,11 @@
     "slug": "PluginManifest",
     "path": "/PluginManifest/",
     "name": "PluginManifest",
-    "githubUrl": "https://github.com/crustum/PluginManifest"
+    "githubUrl": "https://github.com/crustum/PluginManifest",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Prompts Plugin",
@@ -245,7 +365,11 @@
     "slug": "Prompts",
     "path": "/Prompts/",
     "name": "Prompts",
-    "githubUrl": "https://github.com/Crustum/prompts"
+    "githubUrl": "https://github.com/Crustum/prompts",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Queue Plugin",
@@ -253,7 +377,11 @@
     "slug": "Queue",
     "path": "/Queue/",
     "name": "Queue",
-    "githubUrl": "https://github.com/Crustum/cakephp-queue"
+    "githubUrl": "https://github.com/Crustum/cakephp-queue",
+    "category": "Jobs",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Rhythm Plugin",
@@ -261,7 +389,11 @@
     "slug": "Rhythm",
     "path": "/Rhythm/",
     "name": "Rhythm",
-    "githubUrl": "https://github.com/Crustum/rhythm"
+    "githubUrl": "https://github.com/Crustum/rhythm",
+    "category": "Performance",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "RocketChatNotification Plugin",
@@ -269,7 +401,11 @@
     "slug": "RocketChatNotification",
     "path": "/RocketChatNotification/",
     "name": "RocketChatNotification",
-    "githubUrl": "https://github.com/Crustum/RocketchatNotification"
+    "githubUrl": "https://github.com/Crustum/RocketchatNotification",
+    "category": "Messaging",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Saloon Plugin",
@@ -277,7 +413,11 @@
     "slug": "Saloon",
     "path": "/Saloon/",
     "name": "Saloon",
-    "githubUrl": "https://github.com/Crustum/saloon"
+    "githubUrl": "https://github.com/Crustum/saloon",
+    "category": "HTTP",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Scheduling Plugin",
@@ -285,7 +425,11 @@
     "slug": "Scheduling",
     "path": "/Scheduling/",
     "name": "Scheduling",
-    "githubUrl": "https://github.com/Crustum/cakephp-scheduling"
+    "githubUrl": "https://github.com/Crustum/cakephp-scheduling",
+    "category": "Jobs",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Scrutator Plugin",
@@ -293,7 +437,11 @@
     "slug": "Scrutator",
     "path": "/Scrutator/",
     "name": "Scrutator",
-    "githubUrl": "https://github.com/Crustum/scrutator"
+    "githubUrl": "https://github.com/Crustum/scrutator",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "SevenNotification Plugin",
@@ -301,7 +449,11 @@
     "slug": "SevenNotification",
     "path": "/SevenNotification/",
     "name": "SevenNotification",
-    "githubUrl": "https://github.com/Crustum/SevenNotification"
+    "githubUrl": "https://github.com/Crustum/SevenNotification",
+    "category": "Messaging",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "SlackNotification Plugin",
@@ -309,7 +461,11 @@
     "slug": "SlackNotification",
     "path": "/SlackNotification/",
     "name": "SlackNotification",
-    "githubUrl": "https://github.com/Crustum/SlackNotification"
+    "githubUrl": "https://github.com/Crustum/SlackNotification",
+    "category": "Messaging",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Speculum Plugin",
@@ -317,7 +473,11 @@
     "slug": "Speculum",
     "path": "/Speculum/",
     "name": "Speculum",
-    "githubUrl": "https://github.com/Crustum/speculum"
+    "githubUrl": "https://github.com/Crustum/speculum",
+    "category": "DevTools",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Stimulus Plugin",
@@ -325,7 +485,11 @@
     "slug": "Stimulus",
     "path": "/Stimulus/",
     "name": "Stimulus",
-    "githubUrl": "https://github.com/Crustum/stimulus"
+    "githubUrl": "https://github.com/Crustum/stimulus",
+    "category": "Performance",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "TelegramNotification Plugin",
@@ -333,7 +497,11 @@
     "slug": "TelegramNotification",
     "path": "/TelegramNotification/",
     "name": "TelegramNotification",
-    "githubUrl": "https://github.com/Crustum/TelegramNotification"
+    "githubUrl": "https://github.com/Crustum/TelegramNotification",
+    "category": "Messaging",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Temporal Plugin",
@@ -341,7 +509,11 @@
     "slug": "Temporal",
     "path": "/Temporal/",
     "name": "Temporal",
-    "githubUrl": "https://github.com/Crustum/cakephp-temporal"
+    "githubUrl": "https://github.com/Crustum/cakephp-temporal",
+    "category": "Jobs",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Tessera Plugin",
@@ -349,7 +521,11 @@
     "slug": "Tessera",
     "path": "/Tessera/",
     "name": "Tessera",
-    "githubUrl": "https://github.com/Crustum/tessera"
+    "githubUrl": "https://github.com/Crustum/tessera",
+    "category": "Auth",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   },
   {
     "title": "Viator Plugin",
@@ -357,6 +533,10 @@
     "slug": "Viator",
     "path": "/Viator/",
     "name": "Viator",
-    "githubUrl": "https://github.com/Crustum/viator"
+    "githubUrl": "https://github.com/Crustum/viator",
+    "category": "Integration",
+    "isNew": false,
+    "priority": 0,
+    "featured": false
   }
 ]

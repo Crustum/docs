@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import Layout from './Layout.vue'
 import DynamicGitHubLink from './components/DynamicGitHubLink.vue'
+import FeaturedPlugins from './components/FeaturedPlugins.vue'
 import PluginsList from './components/PluginsList.vue'
 import RecentPlugins from './components/RecentPlugins.vue'
 import codeblocksFold from 'vitepress-plugin-codeblocks-fold'
@@ -14,6 +15,7 @@ export default {
   Layout,
   enhanceApp({ app, router, siteData }) {
     app.component('DynamicGitHubLink', DynamicGitHubLink)
+    app.component('FeaturedPlugins', FeaturedPlugins)
     app.component('PluginsList', PluginsList)
     app.component('RecentPlugins', RecentPlugins)
     if (typeof window !== 'undefined') {

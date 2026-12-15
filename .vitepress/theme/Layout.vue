@@ -9,6 +9,7 @@
     <template #home-features-before>
       <div class="home-content-wrapper">
         <div class="home-plugins-column">
+          <FeaturedPlugins />
           <RecentPlugins />
         </div>
       </div>

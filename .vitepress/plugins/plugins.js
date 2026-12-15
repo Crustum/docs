@@ -2,6 +2,14 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 import { pluginsConfig } from '../plugins-config.js'
 
+function resolveCategory(plugin) {
+  return plugin.category || null
+}
+
+function resolveFeatured(plugin) {
+  return plugin.featured === true
+}
+
 /**
  * VitePress plugin to generate plugins metadata from config
  * @param {number} recentCount - Number of recent plugins to include in recent plugins file
@@ -27,28 +35,30 @@ export function generatePluginsMetadata(recentCount = 6) {
   const fs = require('fs')
 
   try {
-    // Convert pluginsConfig to metadata format
     const plugins = pluginsConfig.map(plugin => ({
       title: plugin.title,
       description: plugin.details,
       slug: plugin.name,
       path: plugin.link,
       name: plugin.name,
-      githubUrl: plugin.githubUrl || null
+      githubUrl: plugin.githubUrl || null,
+      category: resolveCategory(plugin),
+      isNew: plugin.isNew === true,
+      priority: typeof plugin.priority === 'number' ? plugin.priority : 0,
+      featured: resolveFeatured(plugin)
     }))
 
-    // For recent plugins, use original order (first N from config)
+    const trimmedFeatured = plugins.filter(plugin => plugin.featured)
+
     const recentPlugins = plugins.slice(0, recentCount)
 
-    // Sort alphabetically for full plugins list (used in plugins index page)
     const sortedPlugins = [...plugins].sort((a, b) => a.title.localeCompare(b.title))
 
-    // Write metadata to JSON files
     const metadataPath = join(process.cwd(), '.vitepress', 'plugins-metadata.json')
     const publicMetadataPath = join(process.cwd(), 'docs', 'public', 'plugins-metadata.json')
     const recentMetadataPath = join(process.cwd(), 'docs', 'public', 'recent-plugins.json')
+    const featuredMetadataPath = join(process.cwd(), 'docs', 'public', 'featured-plugins.json')
 
-    // Ensure public directory exists
     const publicDir = join(process.cwd(), 'docs', 'public')
     if (!fs.existsSync(publicDir)) {
       fs.mkdirSync(publicDir, { recursive: true })
@@ -57,6 +67,7 @@ export function generatePluginsMetadata(recentCount = 6) {
     fs.writeFileSync(metadataPath, JSON.stringify(sortedPlugins, null, 2))
     fs.writeFileSync(publicMetadataPath, JSON.stringify(sortedPlugins, null, 2))
     fs.writeFileSync(recentMetadataPath, JSON.stringify(recentPlugins, null, 2))
+    fs.writeFileSync(featuredMetadataPath, JSON.stringify(trimmedFeatured, null, 2))
 
     return plugins
   } catch (error) {

@@ -1,7 +1,10 @@
 <template>
-  <div class="VPFeatures VPHomeFeatures">
+  <div class="VPFeatures VPHomeFeatures all-plugins">
     <div class="features-header">
-      <h2 class="features-title">Plugins</h2>
+      <div class="features-heading">
+        <h2 class="features-title">All plugins</h2>
+        <p class="features-subtitle">{{ allPlugins.length }} plugins, search and open docs.</p>
+      </div>
       <div class="search-input-wrapper">
         <span class="search-icon">⌕</span>
         <input
@@ -33,10 +36,16 @@
     <div v-else class="container">
       <div class="items">
         <div v-for="plugin in filteredPlugins" :key="plugin.slug" class="item">
-          <a :href="getPluginPath(plugin.path)" class="VPLink link no-icon VPFeature">
+          <a :href="getPluginPath(plugin.path)" class="VPLink link no-icon VPFeature plugin-card">
             <article class="box">
-              <h2 class="title">{{ plugin.title }}</h2>
-              <p class="details">{{ plugin.description }}</p>
+              <span class="plugin-body">
+                <span class="plugin-top">
+                  <h2 class="title">{{ shortTitle(plugin.title) }}</h2>
+                  <span v-if="plugin.category" class="plugin-pill">{{ plugin.category }}</span>
+                </span>
+                <p class="details">{{ plugin.description }}</p>
+                <span class="plugin-more">Open docs →</span>
+              </span>
             </article>
           </a>
         </div>
@@ -54,6 +63,8 @@ const allPlugins = ref([])
 const recentPlugins = ref([])
 const searchQuery = ref('')
 const loading = ref(true)
+
+const shortTitle = (title) => String(title || '').replace(/\s+Plugin$/, '')
 
 onMounted(() => {
   loadPlugins()
@@ -138,42 +149,61 @@ const getPluginsIndexPath = () => {
 </script>
 
 <style scoped>
+.all-plugins {
+  padding: 0 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .all-plugins {
+    padding: 0 1.25rem;
+  }
+}
+
 .features-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 1rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.features-heading {
+  min-width: 0;
 }
 
 .features-title {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
   margin: 0;
   white-space: nowrap;
 }
 
+.features-subtitle {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.9rem;
+  color: var(--vp-c-text-2);
+}
+
 .view-all-link {
   color: var(--vp-c-brand-1);
   text-decoration: none;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   margin-left: auto;
-  transition: color 0.2s;
 }
 
 .view-all-link:hover {
-  color: var(--vp-c-brand-2);
+  text-decoration: underline;
 }
 
 .search-input-wrapper {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 0 1 240px;
-  min-width: 160px;
+  flex: 0 1 260px;
+  min-width: 170px;
   margin-left: auto;
 }
 
@@ -183,31 +213,30 @@ const getPluginsIndexPath = () => {
 
 .search-icon {
   position: absolute;
-  left: 10px;
+  left: 12px;
   color: var(--vp-c-text-3);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   pointer-events: none;
 }
 
 .plugins-search-input {
   width: 100%;
-  padding: 0.4rem 1.75rem 0.4rem 1.75rem;
+  padding: 0.55rem 2rem 0.55rem 2.2rem;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
-  font-size: 0.82rem;
-  font-weight: 500;
+  font-size: 0.86rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
 }
 
 .plugins-search-input::placeholder {
   color: var(--vp-c-text-3);
-  font-weight: 400;
 }
 
 .plugins-search-input:focus {
+  background: var(--vp-c-bg);
   border-color: var(--vp-c-brand-1);
   box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
 }
@@ -235,7 +264,7 @@ const getPluginsIndexPath = () => {
 
 .search-meta {
   margin: 0 0 1rem 0;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--vp-c-text-2);
 }
@@ -251,17 +280,69 @@ const getPluginsIndexPath = () => {
   margin-top: 0.75rem;
   padding: 0.5rem 1.1rem;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  border-radius: 999px;
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
   cursor: pointer;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .search-reset:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
+}
+
+.plugin-card .box {
+  display: block;
+}
+
+.plugin-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.plugin-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.plugin-top .title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plugin-pill {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.08rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+}
+
+.plugin-more {
+  margin-top: auto;
+  padding-top: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  opacity: 0;
+  transform: translateX(-2px);
+  transition: opacity 0.18s ease;
+}
+
+.plugin-card:hover .plugin-more {
+  opacity: 1;
 }
 
 @media (max-width: 768px) {

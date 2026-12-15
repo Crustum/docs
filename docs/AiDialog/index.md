@@ -14,7 +14,7 @@ use Crustum\AiInteraction\Card\Card;
 use Crustum\AiInteraction\Markdown;
 ```
 
-Any bot can be paired with an agent from `crustum/cakephp-ai`. AiDialog then manages conversation memory, typing indicators, tools, and tool approvals while the agent answers.
+A bot answers through either an AI agent from `crustum/cakephp-ai` (agent bot) or a PHP handler (handler bot), and an agent bot can also pair with a handler. For agent bots, AiDialog manages conversation memory, typing indicators, tools, and tool approvals while the agent answers.
 
 <a name="installation"></a>
 ## Installation
