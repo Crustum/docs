@@ -107,12 +107,6 @@ Codex support is typically enabled automatically. If you find it isn't, open a s
 codex mcp add cake-ignis -- php "bin/cake.php" "ignis" "mcp"
 ```
 
-```text tab=Gemini CLI
-Gemini CLI support is typically enabled automatically. If you find it isn't, open a shell in the project's directory and run:
-
-gemini mcp add -s project -t stdio cake-ignis php bin/cake.php ignis mcp
-```
-
 ```text tab=GitHub Copilot (VS Code)
 1. Open the command palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)
 2. Press `enter` on "MCP: List Servers"
@@ -237,7 +231,7 @@ This delegates to the Crustum MCP stack (`bin/cake mcp start cake-ignis`).
 
 | Name | Notes |
 |------|-------|
-| Application Info | PHP & CakePHP versions, database engine, ecosystem packages with versions |
+| Application Info | PHP & CakePHP versions, database engine, ecosystem packages with versions (MCP resource, not a tool) |
 | Browser Logs | Read logs and errors from the browser watcher |
 | Database Connections | Inspect available database connections, including the default |
 | Database Query | Execute a query against the database |
@@ -247,10 +241,21 @@ This delegates to the Crustum MCP stack (`bin/cake mcp start cake-ignis`).
 | Last Error | Read the last error from the application's log files |
 | Read Log Entries | Read the last N log entries |
 | Record Rule | Record a durable [project rule](#project-rules) into `.ai/rules` so future agents inherit it |
+| App Info | Stack versions and notable packages from the project lock file (tool) |
+| List Routes | List registered routes with method, URI, name, and handler |
+| Describe Route | Single route detail: handler, methods, middleware stack, and bindings |
+| Describe Tables | ORM table map: live columns, patchable fields, associations, finders, and behaviors |
 | List / Get Routes | Inspect application routes |
 | Config Read | Read Configure / config values |
 | Tinker / Execute | Run PHP in the application context |
 | List Commands | Discover Cake console commands |
+
+Inspect the same tool list from the console without starting the server:
+
+```bash
+bin/cake ignis list-tools
+bin/cake ignis list-tools --format json
+```
 
 Agents should prefer package docs, skills, and guidelines shipped with Ignis and your plugins when they need library-specific guidance.
 
@@ -276,6 +281,101 @@ JSON example:
     }
 }
 ```
+
+<a name="isolated-mode"></a>
+## Isolated Mode (cpx / PHAR)
+
+Ignis can run without being installed in the project. A standalone
+entrypoint, `bin/ignis`, bootstraps any CakePHP application given by
+`--project` and serves the same MCP server, tools, guidelines, and skills
+from an isolated copy. This keeps host `composer.json` free of Ignis and
+`crustum/mcp` dependencies, with no version conflicts.
+
+```bash
+php bin/ignis ignis mcp --project=/path/to/app
+php bin/ignis ignis list-tools --project=/path/to/app
+php bin/ignis ignis install --project=/path/to/app
+```
+
+All Ignis commands accept `--project`. When present, the target project is
+used for configuration, database connections, routes, logs, and install
+write paths. Custom tools may require a no-argument constructor so the
+container can resolve them on demand.
+
+To point agent MCP entries at the isolated server instead of the host
+`bin/cake.php`, pass `--isolated` to `ignis install` (you will also be
+asked interactively when MCP configuration is selected). The choice is
+saved in `ignis.json` (`mcp_isolated`) and reused on later runs:
+
+```bash
+php bin/ignis ignis install --mcp --isolated --project=/path/to/app
+```
+
+> [!NOTE]
+> Browser console log collection is not available in isolated mode. The
+> watcher script and its `POST /_ignis/browser-logs` endpoint run inside
+> the served application, so they require the Ignis plugin loaded there.
+> Reading previously collected logs still works.
+
+<a name="running-via-cpx"></a>
+### Running via cpx
+
+[cpx](https://github.com/laravel/cpx) runs a Composer package in isolation,
+like `npx` does for npm. Point it at the Ignis repository (or a release)
+and pass the target project through. The `ignis` command prefix is optional:
+
+```bash
+cpx /path/to/ignis ignis mcp --project=/path/to/app
+cpx /path/to/ignis ignis list-skills --project=/path/to/app
+```
+
+Register the MCP server with your agent using the same shape as a manual
+setup, but with the isolated command line:
+
+```json
+{
+    "mcpServers": {
+        "cake-ignis-cpx": {
+            "command": "php",
+            "args": ["bin/ignis", "ignis", "mcp", "--project=/path/to/app"]
+        }
+    }
+}
+```
+
+Long-running commands (`mcp`, `inspector`) hold the process open by design.
+On Windows consoles without TTY support, prefer non-interactive flags
+(`-n`) for one-shot commands so output is not buffered behind stdin reads.
+
+<a name="third-party-tools-in-isolated-mode"></a>
+### Third-Party Tools in Isolated Mode
+
+Plugins add MCP tools exactly as in plugin mode: append the tool class
+names to `Ignis.mcp.tools.include` during plugin bootstrap without
+overwriting entries from other plugins:
+
+```php
+$included = Configure::read('Ignis.mcp.tools.include', []);
+
+if (!is_array($included)) {
+    $included = [];
+}
+
+foreach ([MyTool::class] as $tool) {
+    if (!in_array($tool, $included, true)) {
+        $included[] = $tool;
+    }
+}
+
+Configure::write('Ignis.mcp.tools.include', $included);
+```
+
+See `MongoPlugin::registerMcpTools()` for a complete example
+(`MongoDatabaseSchema`, `MongoDatabaseQuery`). Tool classes must extend
+`Crustum\Mcp\Server\Tool` and be autoloadable from the target project; the
+target's own `config/ignis.php` is picked up automatically, so no Ignis
+installation in the host project is required. Tools registered after the
+container is built are resolved lazily on execution.
 
 <a name="ai-guidelines"></a>
 ## AI Guidelines
@@ -562,13 +662,21 @@ In addition, Ignis maintains an `.ai/rules/index.md` file which maps globs to th
 ```markdown
 # Project Rules Index
 
-Before planning or editing, find the row whose globs match the file's path and read that rule file.
+Before planning or editing, check every row for a glob matching the file's path and read every matching rule file. A file may match multiple rows.
 
 | Applies to | Rule file |
 | --- | --- |
 | src/Controller/** | .ai/rules/controllers.md |
-| src/Model/** | .ai/rules/models.md |
+| src/Model/Table/ArticlesTable.php | .ai/rules/articles-table.md |
 ```
+
+Rules with the same glob share a file; a narrower glob gets its own file even when a broader glob covers the same area. Regenerate the index any time rule files change by hand:
+
+```bash
+bin/cake ignis index-rules
+```
+
+The command reports merge conflicts that must be resolved first, warns about rule files without `paths` frontmatter (they are skipped), and succeeds quietly when no rules exist yet.
 
 > [!NOTE]
 > Unlike the `.mcp.json` and generated guideline files, the `.ai/rules` directory should be committed to source control so that your rules are shared with your team.
@@ -582,7 +690,7 @@ To record a rule, you may simply ask your agent to remember it:
 Remember that all money values are stored as integer cents, never as floats.
 ```
 
-The agent will invoke Ignis's `record-rule` MCP tool with a `glob`, a short `title`, and a `note`. Ignis will then file the rule under the matching area, creating the rule file if needed, and update the index.
+The agent will invoke Ignis's `record-rule` MCP tool with a `glob`, a short `title`, and a `note`. Ignis will then file the rule in the file for that exact glob (rules with the same glob share a file), creating the rule file if needed, and update the index.
 
 You should always record rules using the `record-rule` tool rather than creating rule files by hand. Ignis regenerates `.ai/rules/index.md` as part of recording a rule, and agents rely on that index to discover which rules apply to the file they are working on. A rule file that is added manually will not be discovered until the index is next regenerated.
 

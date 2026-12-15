@@ -44,6 +44,28 @@ When an agent is detected:
 
 When no agent is detected, Essentia does nothing — your tools behave exactly as before.
 
+## Docker & Other Containers
+
+Essentia detects agents through environment variables, so when your tools run inside a container (Docker, Sail, DDEV, etc.), forward them in:
+
+```yaml
+# compose.yaml
+services:
+    app:
+        environment:
+            - AI_AGENT
+            - CLAUDECODE
+            - CURSOR_AGENT
+```
+
+Or per command:
+
+```bash
+docker compose exec -e AI_AGENT -e CLAUDECODE app composer test
+```
+
+If forwarding isn't an option, set `ESSENTIA_FORCE=1` on the commands your agent runs to activate Essentia without detection.
+
 <a name="supported-tools"></a>
 ## Supported Tools
 

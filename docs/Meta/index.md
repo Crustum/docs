@@ -83,7 +83,7 @@ Higher layers replace lower layers field by field. For example, a runtime title 
 Register page defaults once during application bootstrap. Resolve the shared `HeadManager` from the container (registered by `MetaPlugin::services()`) and call `defaults()`:
 
 ```php
-use Crustum\Meta\Enum\OgType;
+use Crustum\Meta\Enums\OgType;
 use Crustum\Meta\HeadBuilder;
 use Crustum\Meta\HeadManager;
 
@@ -314,8 +314,8 @@ $head->status(404);
 Open Graph properties are set with `og()`. Repeatable media is added through top-level methods that take named arguments directly:
 
 ```php
-use Crustum\Meta\Enum\ImageType;
-use Crustum\Meta\Enum\OgType;
+use Crustum\Meta\Enums\ImageType;
+use Crustum\Meta\Enums\OgType;
 
 $this->Head
     ->og(type: OgType::Article, title: $post->title)
@@ -368,7 +368,7 @@ $routes->connect('/product', ['controller' => 'Products', 'action' => 'view'], [
 To render X/Twitter cards from the same title, description, and image used by Open Graph, register `twitter()` in your defaults:
 
 ```php
-use Crustum\Meta\Enum\TwitterCard;
+use Crustum\Meta\Enums\TwitterCard;
 use Crustum\Meta\HeadBuilder;
 
 $head->defaults(fn (HeadBuilder $head) => $head->twitter(
@@ -417,7 +417,7 @@ $this->Head->themeColor('#0f172a');
 This renders a `<meta name="theme-color">` tag. Media-specific theme colors can use the `Media` enum:
 
 ```php
-use Crustum\Meta\Enum\Media;
+use Crustum\Meta\Enums\Media;
 
 $this->Head
     ->themeColor('#ffffff', media: Media::Light)
@@ -442,8 +442,8 @@ $routes->connect('/dashboard', ['controller' => 'Dashboard', 'action' => 'index'
 Meta includes helpers for common browser and application metadata:
 
 ```php
-use Crustum\Meta\Enum\ImageType;
-use Crustum\Meta\Enum\Media;
+use Crustum\Meta\Enums\ImageType;
+use Crustum\Meta\Enums\Media;
 
 $this->Head
     ->applicationName('Acme')
@@ -466,8 +466,8 @@ $this->Head
 Route metadata uses the same names:
 
 ```php
-use Crustum\Meta\Enum\ImageType;
-use Crustum\Meta\Enum\Media;
+use Crustum\Meta\Enums\ImageType;
+use Crustum\Meta\Enums\Media;
 
 $routes->connect('/dashboard', ['controller' => 'Dashboard', 'action' => 'index'], [
     'head' => RouteAttributeParser::metadata([
@@ -577,7 +577,7 @@ $this->Head
 Meta tags may include a media query when the browser should only apply the tag under matching conditions:
 
 ```php
-use Crustum\Meta\Enum\Media;
+use Crustum\Meta\Enums\Media;
 
 $this->Head
     ->meta('theme-color', '#ffffff', media: Media::Light)
@@ -652,7 +652,7 @@ $routes->connect('/article', ['controller' => 'Articles', 'action' => 'view'], [
 Built-in schema builders cover the common JSON-LD types:
 
 ```php
-use Crustum\Meta\Enum\OfferAvailability;
+use Crustum\Meta\Enums\OfferAvailability;
 use Crustum\Meta\Schema\SchemaFactory;
 
 $schema = new SchemaFactory();

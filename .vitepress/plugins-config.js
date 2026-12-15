@@ -8,6 +8,90 @@
  */
 export const pluginsConfig = [
   {
+    title: 'AiDialog Plugin',
+    details: 'Unified API for building chat bots in CakePHP applications. Bots are registered once with BotRegistrar, with drivers for Slack, Slack Socket Mode, Telegram, Telegram polling, GitHub, GitLab, Teams, RocketChat webhook and socket, web pages, and the terminal. AiDialog owns bot registration, threads, handlers, agent bots, cards, attachments, tool approvals, and web chat, sharing transport through crustum/ai-interaction.',
+    link: '/AiDialog/',
+    name: 'AiDialog',
+    githubUrl: 'https://github.com/Crustum/cakephp-ai-dialog'
+  },
+  {
+    title: 'AiObservability Plugin',
+    details: 'Records and displays AI operations performed by CakePHP applications using crustum/cakephp-ai. Supported SDK events are built into traces with model steps, tool calls, streaming lifecycle, token usage, estimated costs, latency, errors, and provider failover, presented in a dashboard with conversations and a JSON API. Recorder failures are isolated from the AI response.',
+    link: '/AiObservability/',
+    name: 'AiObservability',
+    githubUrl: 'https://github.com/Crustum/ai-observability'
+  },
+  {
+    title: 'InertiaCakephp Plugin',
+    details: 'Inertia.js server-side adapter for CakePHP applications. Controllers, routing, middleware, authentication, and data fetching remain server-side while the view layer is replaced with JavaScript page components and no separate API layer. Handles shared props, partial reloads, deferred, merge, scroll, once and live props, asset-version conflicts, redirects, flash data, validating requests with Precognition, SSR, exception rendering, and DevTools recording.',
+    link: '/InertiaCakephp/',
+    name: 'InertiaCakephp',
+    githubUrl: 'https://github.com/Crustum/inertia-cakephp'
+  },
+  {
+    title: 'Viator Plugin',
+    details: 'Bridges CakePHP backends and TypeScript frontends. Scans routes, controller actions, entities, forms, enums, Inertia responses, broadcast definitions, and VITE environment variables, then generates fully-typed TypeScript - route functions with parameter validation, named-route helpers, form and entity types, enum constants, Inertia and broadcast types, and typed import.meta.env declarations - through a single Scrutator and Investigator walk.',
+    link: '/Viator/',
+    name: 'Viator',
+    githubUrl: 'https://github.com/Crustum/viator'
+  },
+  {
+    title: 'Scrutator Plugin',
+    details: 'Introspection library for CakePHP applications. Walks the codebase and collects routes, controller actions, entities, enums, broadcast events and channels, environment variables, form validators, and Inertia shared data, delivering each discovered component to registered callbacks as a detailed DTO, built on the Investigator and Broadcasting packages.',
+    link: '/Scrutator/',
+    name: 'Scrutator',
+    githubUrl: 'https://github.com/Crustum/scrutator'
+  },
+  {
+    title: 'Panifex Plugin',
+    details: 'Autonomous coding-agent backend for CakePHP applications. Reads the codebase, edits files, runs tests, reviews pull requests, upgrades dependencies, and heals failed jobs through interactive and headless coder sessions, with console commands for code, review, fix, test, upgrade, evals, TUI chat, an MCP server, and web, Slack, Telegram, and RocketChat integrations.',
+    link: '/Panifex/',
+    name: 'Panifex',
+    githubUrl: 'https://github.com/Crustum/panifex'
+  },
+  {
+    title: 'Investigator Plugin',
+    details: 'Static analysis tool for CakePHP applications. Parses and analyzes PHP files through a shared Analyzer engine to extract structured metadata about classes, methods, properties, and return types, including Cake-specific Table schema, associations, and Entity virtuals, for consumption by other tools and packages.',
+    link: '/Investigator/',
+    name: 'Investigator',
+    githubUrl: 'https://github.com/Crustum/investigator'
+  },
+  {
+    title: 'InertiaUI Plugin',
+    details: 'Bake-and-scaffold companion to the InertiaCakephp protocol adapter. Generates Inertia controllers with DTO type-hints and matching Vue or React pages from application tables, and scaffolds a minimal frontend runtime with entry, layout, helpers, types, demo page, and Vite plus TypeScript setup into the host application.',
+    link: '/InertiaUI/',
+    name: 'InertiaUI',
+    githubUrl: 'https://github.com/Crustum/inertia-ui'
+  },
+  {
+    title: 'DebugBar Plugin',
+    details: 'Debugging toolbar and left-side inspector for CakePHP applications. Captures the current request into an SQLite store and surfaces per-panel evidence - request data, SQL queries with slow, repeated and N+1 analysis, a merged timeline, findings, cache, logs, exceptions, events, models, views, HTTP client, and mail - through server-rendered fragments, a bounded JSON API, and read-only MCP tools for coding agents. Intended for single-user local development only.',
+    link: '/DebugBar/',
+    name: 'DebugBar',
+    githubUrl: 'https://github.com/Crustum/debug-bar'
+  },
+  {
+    title: 'AiTui Plugin',
+    details: 'Terminal chat screen for interacting with AI agents from CakePHP console applications. Streams agent answers token by token, renders tool invocations inline, and provides slash commands with selection panels, input recall with history, queued messages submitted mid-turn, and persisted conversations through the driver store, with turns running through Crustum AiInteraction contracts.',
+    link: '/AiTui/',
+    name: 'AiTui',
+    githubUrl: 'https://github.com/Crustum/ai-tui'
+  },
+  {
+    title: 'AiNexus Plugin',
+    details: 'Browser development dashboard for interacting with AI agents in CakePHP applications. Agent discovery, a chat playground with streaming and tool inspection, and conversation history browsing are provided through HTTP controllers, a Vue 3 frontend, and console commands for pruning stored conversations.',
+    link: '/AiNexus/',
+    name: 'AiNexus',
+    githubUrl: 'https://github.com/Crustum/ai-nexus'
+  },
+  {
+    title: 'AiInteraction Plugin',
+    details: 'UI-agnostic interaction contracts for AI agents in CakePHP applications. Provides dispatching of slash commands, turn running, session and conversation management, input recall with history, per-user preferences, and session title generation for terminal hosts through crustum/ai-tui and web hosts through the command interceptor.',
+    link: '/AiInteraction/',
+    name: 'AiInteraction',
+    githubUrl: 'https://github.com/Crustum/ai-interaction'
+  },
+  {
     title: 'DevConsole Plugin',
     details: 'Runs everything needed for local CakePHP development from a single terminal window: the dev server and Vite asset watcher run concurrently in labeled, color-coded tabs with searchable output and automatic restarts on failure. Also manages queue workers, lists and stops processes, switches display modes and runners, and tails or serves application logs including a full log TUI.',
     link: '/DevConsole/',
