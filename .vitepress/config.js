@@ -218,6 +218,58 @@ export default defineConfig({
         // start-sidebar
         sidebar: (() => {
             const sidebar = {
+            "/Mongo/": [
+                {
+                    "text": "Mongo Plugin",
+                    "collapsed": false,
+                    "items": [
+                        { "text": "Home", "link": "/Mongo/" },
+                        { "text": "Cache", "link": "/Mongo/cache" },
+                        { "text": "Locks", "link": "/Mongo/locks" },
+                        { "text": "ODM", "collapsed": false, "items": [
+                            { "text": "Associations", "link": "/Mongo/ODM/associations" },
+                            { "text": "Bake", "link": "/Mongo/ODM/bake/", "collapsed": false, "items": [
+                                { "text": "Development", "link": "/Mongo/ODM/bake/development" },
+                                { "text": "Usage", "link": "/Mongo/ODM/bake/usage" }
+                            ] },
+                            { "text": "Behaviors", "collapsed": false, "items": [
+                                { "text": "Counter Cache", "link": "/Mongo/ODM/behaviors/counter-cache" },
+                                { "text": "Soft Delete", "link": "/Mongo/ODM/behaviors/soft-delete" },
+                                { "text": "Timestamp", "link": "/Mongo/ODM/behaviors/timestamp" },
+                                { "text": "Translate", "link": "/Mongo/ODM/behaviors/translate" },
+                                { "text": "Tree", "link": "/Mongo/ODM/behaviors/tree" }
+                            ] },
+                            { "text": "Behaviors", "link": "/Mongo/ODM/behaviors" },
+                            { "text": "Collections", "link": "/Mongo/ODM/collections" },
+                            { "text": "Database Basics", "link": "/Mongo/ODM/database-basics" },
+                            { "text": "Deleting Data", "link": "/Mongo/ODM/deleting-data" },
+                            { "text": "Documents", "link": "/Mongo/ODM/documents" },
+                            { "text": "Migrations", "link": "/Mongo/ODM/migrations/", "collapsed": false, "items": [
+                                { "text": "Advanced", "collapsed": false, "items": [
+                                    { "text": "Integration And Deployment", "link": "/Mongo/ODM/migrations/advanced/integration-and-deployment" }
+                                ] },
+                                { "text": "Getting Started", "collapsed": false, "items": [
+                                    { "text": "Creating Migrations", "link": "/Mongo/ODM/migrations/getting-started/creating-migrations" },
+                                    { "text": "Installation And Overview", "link": "/Mongo/ODM/migrations/getting-started/installation-and-overview" },
+                                    { "text": "Running And Managing Migrations", "link": "/Mongo/ODM/migrations/getting-started/running-and-managing-migrations" },
+                                    { "text": "Snapshots And Diffs", "link": "/Mongo/ODM/migrations/getting-started/snapshots-and-diffs" }
+                                ] },
+                                { "text": "Guides", "collapsed": false, "items": [
+                                    { "text": "Seeding", "link": "/Mongo/ODM/migrations/guides/seeding" },
+                                    { "text": "Writing Migrations", "link": "/Mongo/ODM/migrations/guides/writing-migrations" }
+                                ] }
+                            ] },
+                            { "text": "Orm Mongo Association Bridge", "link": "/Mongo/ODM/orm-mongo-association-bridge" },
+                            { "text": "Query Builder", "link": "/Mongo/ODM/query-builder" },
+                            { "text": "Retrieving Data And Resultsets", "link": "/Mongo/ODM/retrieving-data-and-resultsets" },
+                            { "text": "Saving Data", "link": "/Mongo/ODM/saving-data" },
+                            { "text": "Schema System", "link": "/Mongo/ODM/schema-system" },
+                            { "text": "Validation", "link": "/Mongo/ODM/validation" }
+                        ] },
+                        { "text": "Sessions", "link": "/Mongo/sessions" }
+                    ]
+                }
+            ],
             "/Rhythm/": [
                 {
                     "text": "Rhythm Plugin",

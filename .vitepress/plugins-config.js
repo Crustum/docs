@@ -8,6 +8,15 @@
  */
 export const pluginsConfig = [
   {
+    title: 'Mongo Plugin',
+    details: 'MongoDB ODM for CakePHP applications with direct ORM parity: collections correspond to tables and documents to entities, with the same find, save and delete flow, validation, rules, behaviors, events, and Bake workflows as SQL code. Documents support nesting under a typed schema defined through migrations, with embedOne, embedMany, classic associations, and DBRef references. Queries compile to find and aggregation pipelines with eager loading, full text, geospatial and vector search, transactions, and versioned migrations. An ORM-to-ODM bridge links SQL tables and MongoDB collections, with Mongo-backed cache, lock, and session engines for standalone, replica set, and Atlas deployments.',
+    link: '/Mongo/',
+    name: 'Mongo',
+    category: 'ORM',
+    featured: true,
+    githubUrl: 'https://github.com/Crustum/cakephp-mongo-odm'
+  },
+  {
     title: 'AiDialog Plugin',
     details: 'Unified API for building chat bots in CakePHP applications. Bots are registered once with BotRegistrar, with drivers for Slack, Slack Socket Mode, Telegram, Telegram polling, GitHub, GitLab, Teams, RocketChat webhook and socket, web pages, and the terminal. AiDialog owns bot registration, threads, handlers, agent bots, cards, attachments, tool approvals, and web chat, sharing transport through crustum/ai-interaction.',
     link: '/AiDialog/',

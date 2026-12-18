@@ -1,5 +1,17 @@
 [
   {
+    "title": "Mongo Plugin",
+    "description": "MongoDB ODM for CakePHP applications with direct ORM parity: collections correspond to tables and documents to entities, with the same find, save and delete flow, validation, rules, behaviors, events, and Bake workflows as SQL code. Documents support nesting under a typed schema defined through migrations, with embedOne, embedMany, classic associations, and DBRef references. Queries compile to find and aggregation pipelines with eager loading, full text, geospatial and vector search, transactions, and versioned migrations. An ORM-to-ODM bridge links SQL tables and MongoDB collections, with Mongo-backed cache, lock, and session engines for standalone, replica set, and Atlas deployments.",
+    "slug": "Mongo",
+    "path": "/Mongo/",
+    "name": "Mongo",
+    "githubUrl": "https://github.com/Crustum/cakephp-mongo-odm",
+    "category": "ORM",
+    "isNew": false,
+    "priority": 0,
+    "featured": true
+  },
+  {
     "title": "AiDialog Plugin",
     "description": "Unified API for building chat bots in CakePHP applications. Bots are registered once with BotRegistrar, with drivers for Slack, Slack Socket Mode, Telegram, Telegram polling, GitHub, GitLab, Teams, RocketChat webhook and socket, web pages, and the terminal. AiDialog owns bot registration, threads, handlers, agent bots, cards, attachments, tool approvals, and web chat, sharing transport through crustum/ai-interaction.",
     "slug": "AiDialog",
@@ -126,18 +138,6 @@
     "path": "/AiNexus/",
     "name": "AiNexus",
     "githubUrl": "https://github.com/Crustum/ai-nexus",
-    "category": "AI",
-    "isNew": false,
-    "priority": 0,
-    "featured": false
-  },
-  {
-    "title": "AiInteraction Plugin",
-    "description": "UI-agnostic interaction contracts for AI agents in CakePHP applications. Provides dispatching of slash commands, turn running, session and conversation management, input recall with history, per-user preferences, and session title generation for terminal hosts through crustum/ai-tui and web hosts through the command interceptor.",
-    "slug": "AiInteraction",
-    "path": "/AiInteraction/",
-    "name": "AiInteraction",
-    "githubUrl": "https://github.com/Crustum/ai-interaction",
     "category": "AI",
     "isNew": false,
     "priority": 0,
